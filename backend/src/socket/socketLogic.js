@@ -5,6 +5,7 @@ import { createMessageRepository } from "../features/message/message.repository.
 import { RoomModel } from "../features/room/room.schema.js";
 import { canAccessRoomRepo } from "../features/room/room.repository.js";
 import { UserModel } from "../features/user/user.schema.js";
+import { allowedOrigins } from "../config/cors.js";
 
 const MAX_MESSAGE_LENGTH = 4000;
 const MAX_ATTACHMENTS = 3;
@@ -51,7 +52,7 @@ const notifyNewMessage = async (io, socket, saved) => {
 export const socketLogic = (server) => {
   const io = new Server(server, {
     cors: {
-      origin: [/^http:\/\/(localhost|127\.0\.0\.1):\d+$/, "https://talkmate-ezzq.onrender.com"],
+      origin: allowedOrigins,
       methods: ["GET", "POST"],
     },
   });

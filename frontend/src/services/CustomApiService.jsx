@@ -1,10 +1,11 @@
 import axios from "axios";
 import qs from "qs";
 import { expireSession, getToken } from "../utils/session.js";
+import { API_URL, APP_NAME } from "../config.js";
 
 // Single shared axios instance
 const apiClient = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/${import.meta.env.VITE_APP_NAME}`,
+  baseURL: `${API_URL}/${APP_NAME}`,
   paramsSerializer: (params) =>
     qs.stringify(params, {
       arrayFormat: "repeat",

@@ -12,6 +12,7 @@ import { customErrorHandler } from "../../middlewares/errorHandler.js";
 import { signToken } from "../../utils/token.js";
 import { passwordProblem, nameProblem } from "../../utils/validation.js";
 import { sendMail } from "../../utils/mailer.js";
+import { frontendUrls } from "../../config/cors.js";
 
 // The first required field that is missing or not text, or null if all are present
 const missingField = (body, fields) =>
