@@ -211,7 +211,7 @@ export const forgotPassword = async (req, res, next) => {
 
     const reset = await createPasswordResetRepo(email);
     if (reset) {
-      const appUrl = (process.env.FRONTEND_URI || "http://localhost:5173").replace(/\/+$/, "");
+      const appUrl = frontendUrls[0] || "http://localhost:5173";
       const link = `${appUrl}/reset-password?token=${reset.code}`;
       await sendMail({
         to: reset.user.email,
